@@ -29,6 +29,12 @@
 		<member name="distribution" type="int" setter="set_distribution" getter="get_distribution" enum="PathMultiMesh3D.Distribution" default="0">
 			Sets the method in which instances are spaced along the path.
 		</member>
+		<member name="mesh_rotation" type="Vector3" setter="set_mesh_rotation" getter="get_mesh_rotation" default="Vector3(0, 0, 0)">
+			The rotation applied to each instance along the path.  If [member mesh_rotation_mode] is set to [constant ROTATE_FIXED], this property is the Euler angle of all the instances relative to the PathMesh3D transform.  If [member mesh_rotation_mode] is set to [constant ROTATE_PATH], this property is the Euler angle of each instance relative to the path.  If [member mesh_rotation_mode] is set to [constant ROTATE_RANDOM], this property is ignored.
+		</member>
+		<member name="mesh_rotation_mode" type="int" setter="set_mesh_rotation_mode" getter="get_mesh_rotation_mode" enum="PathMultiMesh3D.Rotation" default="1">
+			Sets the method in which instances are rotated along the path.
+		</member>
 		<member name="multi_mesh" type="MultiMesh" setter="set_multi_mesh" getter="get_multi_mesh">
 			The MultiMesh resource to instance along the path.
 		</member>
@@ -38,12 +44,6 @@
 		<member name="relative_transform" type="int" setter="set_relative_transform" getter="get_relative_transform" enum="PathMultiMesh3D.RelativeTransform" default="0">
 			Determines how the instances are transformed relative to this node or the path node.
 			See [enum RelativeTransform] for more information.
-		</member>
-		<member name="rotation" type="Vector3" setter="set_rotation" getter="get_rotation" default="Vector3(0, 0, 0)">
-			The rotation applied to each instance along the path.  If [member rotation_mode] is set to [constant ROTATE_FIXED], this property is the Euler angle of all the instances relative to the PathMesh3D transform.  If [member rotation_mode] is set to [constant ROTATE_PATH], this property is the Euler angle of each instance relative to the path.  If [member rotation_mode] is set to [constant ROTATE_RANDOM], this property is ignored.
-		</member>
-		<member name="rotation_mode" type="int" setter="set_rotation_mode" getter="get_rotation_mode" enum="PathMultiMesh3D.Rotation" default="1">
-			Sets the method in which instances are rotated along the path.
 		</member>
 		<member name="sample_cubic" type="bool" setter="set_sample_cubic" getter="get_sample_cubic" default="false">
 			If [code]true[/code], the instances are sampled using cubic interpolation. If [code]false[/code], the instances are sampled using linear interpolation.

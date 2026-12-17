@@ -17,7 +17,7 @@ double PathExtrudeProfileCircle::get_radius() const {
 
 void PathExtrudeProfileCircle::set_starting_angle(const double p_starting_angle) {
     if (p_starting_angle != starting_angle) { 
-        starting_angle = Math::clamp(p_starting_angle, double(0.0), double(Math_TAU)); 
+        starting_angle = Math::clamp(p_starting_angle, double(0.0), double(Math::TAU)); 
         if (starting_angle > ending_angle) {
             ending_angle = starting_angle;
         }
@@ -31,7 +31,7 @@ double PathExtrudeProfileCircle::get_starting_angle() const {
 
 void PathExtrudeProfileCircle::set_ending_angle(const double p_ending_angle) { 
     if (p_ending_angle != ending_angle) { 
-        ending_angle = Math::clamp(p_ending_angle, double(0.0), double(Math_TAU)); 
+        ending_angle = Math::clamp(p_ending_angle, double(0.0), double(Math::TAU)); 
         if (ending_angle < starting_angle) {
             starting_angle = ending_angle;
         }
@@ -223,7 +223,7 @@ Array PathExtrudeProfileCircle::_generate_end_cap() {
         return Array::make(PackedVector3Array());
     }
 
-    const double longitude_step = Math_TAU / double(segments);
+    const double longitude_step = Math::TAU / double(segments);
 
     auto ring_vertex = [&](double p_ring_radius, double p_length, uint64_t p_longitude) {
         const double longitude = longitude_step * double(p_longitude);
@@ -267,7 +267,7 @@ Array PathExtrudeProfileCircle::_generate_end_cap() {
 
     switch (end_cap_mode) {
         case END_CAP_SPHERICAL: {
-            const double latitude_step = (Math_PI * 0.5) / double(end_cap_segments);
+            const double latitude_step = (Math::PI * 0.5) / double(end_cap_segments);
             const double swept_angle = ending_angle - starting_angle;
             if (swept_angle <= 0.0) {
                 break;
@@ -307,7 +307,7 @@ Array PathExtrudeProfileCircle::_generate_end_cap() {
                 }
             }
 
-            if (closed && swept_angle < Math_TAU) {
+            if (closed && swept_angle < Math::TAU) {
                 for (uint64_t latitude_idx = 0; latitude_idx < end_cap_segments; ++latitude_idx) {
                     const Vector3 start_base = spherical_vertex(latitude_idx, 0);
                     const Vector3 start_next = spherical_vertex(latitude_idx + 1, 0);

@@ -12,16 +12,16 @@
 		<member name="closed" type="bool" setter="set_closed" getter="get_closed" default="true">
 			If true, any circle defined with less than [code]TAU[/code] sweep will have an extra flat face to close the mesh.
 		</member>
-		<member name="end_cap_arrow_flare_length" type="float" setter="set_end_cap_arrow_flare_length" getter="get_end_cap_arrow_flare_length" default="0.5">
+		<member name="end_cap_arrow_flare_length" type="float" setter="set_end_cap_arrow_flare_length" getter="get_end_cap_arrow_flare_length">
 			The distance along +Z from the base to the arrow flare ring.
 		</member>
-		<member name="end_cap_arrow_flare_radius" type="float" setter="set_end_cap_arrow_flare_radius" getter="get_end_cap_arrow_flare_radius" default="0.0">
+		<member name="end_cap_arrow_flare_radius" type="float" setter="set_end_cap_arrow_flare_radius" getter="get_end_cap_arrow_flare_radius">
 			The additional radius of the arrow flare ring beyond [member radius].
 		</member>
-		<member name="end_cap_arrow_tip_length" type="float" setter="set_end_cap_arrow_tip_length" getter="get_end_cap_arrow_tip_length" default="1.0">
+		<member name="end_cap_arrow_tip_length" type="float" setter="set_end_cap_arrow_tip_length" getter="get_end_cap_arrow_tip_length">
 			The additional distance along +Z from the flare ring to the arrow tip ring.
 		</member>
-		<member name="end_cap_arrow_tip_radius" type="float" setter="set_end_cap_arrow_tip_radius" getter="get_end_cap_arrow_tip_radius" default="0.0">
+		<member name="end_cap_arrow_tip_radius" type="float" setter="set_end_cap_arrow_tip_radius" getter="get_end_cap_arrow_tip_radius">
 			The radius of the arrow tip ring. Set to zero to create a pointed tip.
 		</member>
 		<member name="end_cap_length" type="float" setter="set_end_cap_length" getter="get_end_cap_length" default="0.5">

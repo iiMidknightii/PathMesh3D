@@ -45,11 +45,11 @@ public:
     void set_distance(double p_distance);
     double get_distance() const;
 
-    void set_rotation_mode(Rotation p_rotation_mode);
-    Rotation get_rotation_mode() const;
+    void set_scene_rotation_mode(Rotation p_rotation_mode);
+    Rotation get_scene_rotation_mode() const;
 
-    void set_rotation(const Vector3 &p_rotation);
-    Vector3 get_rotation() const;
+    void set_scene_rotation(const Vector3 &p_rotation);
+    Vector3 get_scene_rotation() const;
 
     void set_sample_cubic(bool p_cubic);
     bool get_sample_cubic() const;
@@ -73,8 +73,8 @@ private:
     Alignment alignment = ALIGN_FROM_START;
     uint64_t count = 1;
     double distance = 1.0;
-    Rotation rotation_mode = ROTATE_PATH;
-    Vector3 rotation = Vector3();
+    Rotation scene_rotation_mode = ROTATE_PATH;
+    Vector3 scene_rotation = Vector3();
     bool sample_cubic = false;
 
     LocalVector<Node3D *> instances;

@@ -44,11 +44,11 @@ public:
     void set_distance(double p_distance);
     double get_distance() const;
 
-    void set_rotation_mode(Rotation p_rotation_mode);
-    Rotation get_rotation_mode() const;
+    void set_mesh_rotation_mode(Rotation p_rotation_mode);
+    Rotation get_mesh_rotation_mode() const;
 
-    void set_rotation(const Vector3 &p_rotation);
-    Vector3 get_rotation() const;
+    void set_mesh_rotation(const Vector3 &p_rotation);
+    Vector3 get_mesh_rotation() const;
 
     void set_sample_cubic(bool p_cubic);
     bool get_sample_cubic() const;
@@ -68,8 +68,8 @@ private:
     Alignment alignment = ALIGN_FROM_START;
     uint64_t count = 1;
     double distance = 1.0;
-    Rotation rotation_mode = ROTATE_PATH;
-    Vector3 rotation = Vector3();
+    Rotation mesh_rotation_mode = ROTATE_PATH;
+    Vector3 mesh_rotation = Vector3();
     bool sample_cubic = false;
 
     void _on_mesh_changed();

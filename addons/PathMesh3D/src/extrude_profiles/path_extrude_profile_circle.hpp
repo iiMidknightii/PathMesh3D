@@ -64,7 +64,7 @@ protected:
 private:
     double radius = 1.0;
     double starting_angle = 0.0;
-    double ending_angle = Math_TAU;
+    double ending_angle = Math::TAU;
     bool smooth_normals = true;
     bool closed = true;
     uint64_t segments = 32;

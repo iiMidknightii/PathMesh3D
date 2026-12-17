@@ -80,27 +80,27 @@ double PathMultiMesh3D::get_distance() const {
     return distance;
 }
 
-void PathMultiMesh3D::set_rotation_mode(Rotation p_rotation_mode) {
-    if (rotation_mode != p_rotation_mode) {
-        rotation_mode = p_rotation_mode;
+void PathMultiMesh3D::set_mesh_rotation_mode(Rotation p_rotation_mode) {
+    if (mesh_rotation_mode != p_rotation_mode) {
+        mesh_rotation_mode = p_rotation_mode;
         queue_rebuild();
         notify_property_list_changed();
     }
 }
 
-void PathMultiMesh3D::set_rotation(const Vector3 &p_rotation) {
-    if (rotation != p_rotation) {
-        rotation = p_rotation;
+void PathMultiMesh3D::set_mesh_rotation(const Vector3 &p_rotation) {
+    if (mesh_rotation != p_rotation) {
+        mesh_rotation = p_rotation;
         queue_rebuild();
     }
 }
 
-Vector3 PathMultiMesh3D::get_rotation() const {
-    return rotation;
+Vector3 PathMultiMesh3D::get_mesh_rotation() const {
+    return mesh_rotation;
 }
 
-auto PathMultiMesh3D::get_rotation_mode() const -> Rotation{
-    return rotation_mode;
+auto PathMultiMesh3D::get_mesh_rotation_mode() const -> Rotation{
+    return mesh_rotation_mode;
 }
 
 void PathMultiMesh3D::set_sample_cubic(bool p_cubic) {
@@ -137,13 +137,13 @@ void PathMultiMesh3D::_bind_methods() {
     ClassDB::bind_method(D_METHOD("get_distance"), &PathMultiMesh3D::get_distance);
     ADD_PROPERTY(PropertyInfo(Variant::FLOAT, "distance", PROPERTY_HINT_RANGE, "0.01,1000000.0,0.01,or_greater"), "set_distance", "get_distance");
 
-    ClassDB::bind_method(D_METHOD("set_rotation_mode", "rotation_mode"), &PathMultiMesh3D::set_rotation_mode);
-    ClassDB::bind_method(D_METHOD("get_rotation_mode"), &PathMultiMesh3D::get_rotation_mode);
-    ADD_PROPERTY(PropertyInfo(Variant::INT, "rotation_mode", PROPERTY_HINT_ENUM, "Fixed,Path,Random"), "set_rotation_mode", "get_rotation_mode");
+    ClassDB::bind_method(D_METHOD("set_mesh_rotation_mode", "rotation_mode"), &PathMultiMesh3D::set_mesh_rotation_mode);
+    ClassDB::bind_method(D_METHOD("get_mesh_rotation_mode"), &PathMultiMesh3D::get_mesh_rotation_mode);
+    ADD_PROPERTY(PropertyInfo(Variant::INT, "mesh_rotation_mode", PROPERTY_HINT_ENUM, "Fixed,Path,Random"), "set_mesh_rotation_mode", "get_mesh_rotation_mode");
 
-    ClassDB::bind_method(D_METHOD("set_rotation", "rotation"), &PathMultiMesh3D::set_rotation);
-    ClassDB::bind_method(D_METHOD("get_rotation"), &PathMultiMesh3D::get_rotation);
-    ADD_PROPERTY(PropertyInfo(Variant::VECTOR3, "rotation", PROPERTY_HINT_RANGE, "0.0,360.0,0.01,radians_as_degrees"), "set_rotation", "get_rotation");
+    ClassDB::bind_method(D_METHOD("set_mesh_rotation", "rotation"), &PathMultiMesh3D::set_mesh_rotation);
+    ClassDB::bind_method(D_METHOD("get_mesh_rotation"), &PathMultiMesh3D::get_mesh_rotation);
+    ADD_PROPERTY(PropertyInfo(Variant::VECTOR3, "mesh_rotation", PROPERTY_HINT_RANGE, "0.0,360.0,0.01,radians_as_degrees"), "set_mesh_rotation", "get_mesh_rotation");
 
     ClassDB::bind_method(D_METHOD("set_sample_cubic", "sample_cubic"), &PathMultiMesh3D::set_sample_cubic);
     ClassDB::bind_method(D_METHOD("get_sample_cubic"), &PathMultiMesh3D::get_sample_cubic);
@@ -171,7 +171,7 @@ void PathMultiMesh3D::_notification(int p_what) {
 void PathMultiMesh3D::_validate_property(PropertyInfo &property) const {
     if (property.name == StringName("count") && distribution != DISTRIBUTE_BY_COUNT) {
         property.usage = PROPERTY_USAGE_STORAGE;
-    } else if (property.name == StringName("rotation") && rotation_mode == ROTATE_RANDOM) {
+    } else if (property.name == StringName("mesh_rotation") && mesh_rotation_mode == ROTATE_RANDOM) {
         property.usage = PROPERTY_USAGE_STORAGE;
     } else if (property.name == StringName("alignment") && distribution == DISTRIBUTE_BY_COUNT) {
         property.usage = PROPERTY_USAGE_STORAGE;
@@ -246,18 +246,18 @@ void PathMultiMesh3D::_rebuild_mesh() {
     for (uint64_t i = 0; i < n_instances; ++i) {
         Transform3D transform;
         real_t offset_mod = offset + _sample_offset_modifiers_at(offset / baked_l, multi_mesh->get_aabb().size.z);
-        switch (rotation_mode) {
+        switch (mesh_rotation_mode) {
             case ROTATE_FIXED: {
                 transform.origin = curve->sample_baked(offset_mod, sample_cubic);
-                transform.basis = Basis::from_euler(rotation);
+                transform.basis = Basis::from_euler(mesh_rotation);
             } break;
             case ROTATE_PATH: {
                 transform = curve->sample_baked_with_rotation(offset_mod, sample_cubic, true);
-                transform.basis.rotate(rotation);
+                transform.basis.rotate(mesh_rotation);
             } break;
             case ROTATE_RANDOM: {
                 transform = curve->sample_baked_with_rotation(offset_mod, sample_cubic, true);
-                transform.basis.rotate(Vector3(0.0, 1.0, 0.0), UtilityFunctions::randf_range(0.0, Math_TAU));
+                transform.basis.rotate(Vector3(0.0, 1.0, 0.0), UtilityFunctions::randf_range(0.0, Math::TAU));
             } break;
             default:
                 ERR_FAIL();

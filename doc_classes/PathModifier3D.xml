@@ -118,14 +118,5 @@
 		<constant name="OFFSET_MODE_RELATIVE" value="1" enum="OffsetMode">
 			Specifies that the offset modifier is relative to the total length of the curve.
 		</constant>
-		<constant name="ROTATION_EDIT_MODE_EULER" value="0" enum="RotationEditMode">
-			Used by the editor to specify that the rotation modifier is in Euler angles format.
-		</constant>
-		<constant name="ROTATION_EDIT_MODE_QUATERNION" value="1" enum="RotationEditMode">
-			Used by the editor to specify that the rotation modifier is in quaternion format.
-		</constant>
-		<constant name="ROTATION_EDIT_MODE_BASIS" value="2" enum="RotationEditMode">
-			Used by the editor to specify that the rotation modifier is in basis format.
-		</constant>
 	</constants>
 </class>

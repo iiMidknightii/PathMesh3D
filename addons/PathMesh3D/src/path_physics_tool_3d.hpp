@@ -118,25 +118,25 @@ public:
         return distance;
     }
 
-    void set_rotation_mode(Rotation p_rotation_mode) {
+    void set_shape_rotation_mode(Rotation p_rotation_mode) {
         if (rotation_mode != p_rotation_mode) {
             rotation_mode = p_rotation_mode;
             _self()->queue_rebuild();
         }
     }
 
-    auto get_rotation_mode() const -> Rotation {
+    auto get_shape_rotation_mode() const -> Rotation {
         return rotation_mode;
     }
 
-    void set_rotation(const Vector3 &p_rotation) {
+    void set_shape_rotation(const Vector3 &p_rotation) {
         if (rotation != p_rotation) {
             rotation = p_rotation;
             _self()->queue_rebuild();
         }
     }
 
-    Vector3 get_rotation() const {
+    Vector3 get_shape_rotation() const {
         return rotation;
     }
 
@@ -173,13 +173,13 @@ protected:
         ClassDB::bind_method(D_METHOD("get_distance"), static_cast<double (T::*)() const>(&PathPhysicsTool3D::get_distance)); 
         ClassDB::add_property(T::get_class_static(), PropertyInfo(Variant::FLOAT, "distance", PROPERTY_HINT_RANGE, "0.01,1000.0,0.01,or_greater"), "set_distance", "get_distance"); 
         
-        ClassDB::bind_method(D_METHOD("set_rotation_mode", "rotation_mode"), static_cast<void (T::*)(Rotation)>(&PathPhysicsTool3D::set_rotation_mode)); 
-        ClassDB::bind_method(D_METHOD("get_rotation_mode"), static_cast<Rotation (T::*)() const>(&PathPhysicsTool3D::get_rotation_mode)); 
-        ClassDB::add_property(T::get_class_static(), PropertyInfo(Variant::INT, "rotation_mode", PROPERTY_HINT_ENUM, "Fixed,Path"), "set_rotation_mode", "get_rotation_mode"); 
+        ClassDB::bind_method(D_METHOD("set_shape_rotation_mode", "rotation_mode"), static_cast<void (T::*)(Rotation)>(&PathPhysicsTool3D::set_shape_rotation_mode)); 
+        ClassDB::bind_method(D_METHOD("get_shape_rotation_mode"), static_cast<Rotation (T::*)() const>(&PathPhysicsTool3D::get_shape_rotation_mode)); 
+        ClassDB::add_property(T::get_class_static(), PropertyInfo(Variant::INT, "shape_rotation_mode", PROPERTY_HINT_ENUM, "Fixed,Path"), "set_shape_rotation_mode", "get_shape_rotation_mode"); 
         
-        ClassDB::bind_method(D_METHOD("set_rotation", "rotation"), static_cast<void (T::*)(const Vector3&)>(&PathPhysicsTool3D::set_rotation)); 
-        ClassDB::bind_method(D_METHOD("get_rotation"), static_cast<Vector3 (T::*)() const>(&PathPhysicsTool3D::get_rotation)); 
-        ClassDB::add_property(T::get_class_static(), PropertyInfo(Variant::VECTOR3, "rotation"), "set_rotation", "get_rotation"); 
+        ClassDB::bind_method(D_METHOD("set_shape_rotation", "rotation"), static_cast<void (T::*)(const Vector3&)>(&PathPhysicsTool3D::set_shape_rotation)); 
+        ClassDB::bind_method(D_METHOD("get_shape_rotation"), static_cast<Vector3 (T::*)() const>(&PathPhysicsTool3D::get_shape_rotation)); 
+        ClassDB::add_property(T::get_class_static(), PropertyInfo(Variant::VECTOR3, "shape_rotation"), "set_shape_rotation", "get_shape_rotation"); 
         
         ClassDB::bind_method(D_METHOD("set_sample_cubic", "cubic"), static_cast<void (T::*)(bool)>(&PathPhysicsTool3D::set_sample_cubic)); 
         ClassDB::bind_method(D_METHOD("get_sample_cubic"), static_cast<bool (T::*)() const>(&PathPhysicsTool3D::get_sample_cubic)); 
@@ -192,8 +192,8 @@ protected:
         ClassDB::bind_integer_constant(T::get_class_static(), "Alignment", "ALIGN_FROM_START", ALIGN_FROM_START); 
         ClassDB::bind_integer_constant(T::get_class_static(), "Alignment", "ALIGN_CENTERED", ALIGN_CENTERED); 
         ClassDB::bind_integer_constant(T::get_class_static(), "Alignment", "ALIGN_FROM_END", ALIGN_FROM_END); 
-        ClassDB::bind_integer_constant(T::get_class_static(), "Rotation", "ROTATE_FIXED", ROTATE_FIXED);
-        ClassDB::bind_integer_constant(T::get_class_static(), "Rotation", "ROTATE_PATH", ROTATE_PATH);
+        ClassDB::bind_integer_constant(T::get_class_static(), "ShapeRotation", "ROTATE_FIXED", ROTATE_FIXED);
+        ClassDB::bind_integer_constant(T::get_class_static(), "ShapeRotation", "ROTATE_PATH", ROTATE_PATH);
     }
 
     void _validate_path_physics_tool_3d_property(PropertyInfo &p_property) const {

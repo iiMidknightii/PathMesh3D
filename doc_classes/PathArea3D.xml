@@ -38,18 +38,18 @@
 			Determines how the shapes will be transformed relative to this node or the path node.
 			See [enum RelativeTransform] for more information.
 		</member>
-		<member name="rotation" type="Vector3" setter="set_rotation" getter="get_rotation" default="Vector3(0, 0, 0)">
-			Determines the rotation of the shape along the path.
-		</member>
-		<member name="rotation_mode" type="int" setter="set_rotation_mode" getter="get_rotation_mode" enum="PathArea3D.Rotation" default="0">
-			Determines how the rotation is applied to the shape along the path.
-			See [enum Rotation] for more information.
-		</member>
 		<member name="sample_cubic" type="bool" setter="set_sample_cubic" getter="get_sample_cubic" default="false">
 			When true, the path will be sampled using cubic interpolation, which can provide smoother results for curved paths.
 		</member>
 		<member name="shape" type="Shape3D" setter="set_shape" getter="get_shape">
 			The collision shape resource to duplicate along the path.
+		</member>
+		<member name="shape_rotation" type="Vector3" setter="set_shape_rotation" getter="get_shape_rotation" default="Vector3(0, 0, 0)">
+			Determines the rotation of the shape along the path.
+		</member>
+		<member name="shape_rotation_mode" type="int" setter="set_shape_rotation_mode" getter="get_shape_rotation_mode" enum="PathArea3D.ShapeRotation" default="0">
+			Determines how the rotation is applied to the shape along the path.
+			See [enum ShapeRotation] for more information.
 		</member>
 	</members>
 	<signals>
@@ -86,11 +86,11 @@
 		<constant name="ALIGN_FROM_END" value="2" enum="Alignment">
 			Aligns the shapes from the end of the path.
 		</constant>
-		<constant name="ROTATE_FIXED" value="0" enum="Rotation">
-			When [member rotation_mode] is set to this value, the shape will be rotated based on the path's tangent.
+		<constant name="ROTATE_FIXED" value="0" enum="ShapeRotation">
+			When [member shape_rotation_mode] is set to this value, the shape will be rotated based on the path's tangent.
 		</constant>
-		<constant name="ROTATE_PATH" value="1" enum="Rotation">
-			When [member rotation_mode] is set to this value, the shape will be rotated by [member rotation] relative to the path's tangent.
+		<constant name="ROTATE_PATH" value="1" enum="ShapeRotation">
+			When [member shape_rotation_mode] is set to this value, the shape will be rotated by [member shape_rotation] relative to the path's tangent.
 		</constant>
 	</constants>
 </class>
